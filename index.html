@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Aplikasi GPS berjalan gratis berbasis PWA untuk melihat posisi, melacak rute, dan ekspor GPX/JSON." />
+  <title>GPS Jalan - Live Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ4I6d2FQn2ATD6VuTyHlyHtfwFWU2s=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GPS BERJALAN</p>
+        <h1>Live GPS Tracker</h1>
+      </div>
+      <button id="installBtn" class="ghost hidden" type="button">Install</button>
+    </header>
+
+    <main>
+      <section class="panel status-panel" aria-label="Status GPS">
+        <div class="status-head">
+          <div>
+            <span id="gpsDot" class="dot idle"></span>
+            <strong id="gpsStatus">Belum aktif</strong>
+          </div>
+          <small id="lastUpdate">-</small>
+        </div>
+        <div class="grid cards">
+          <article class="card"><span>Akurasi</span><strong id="accuracy">-</strong></article>
+          <article class="card"><span>Kecepatan</span><strong id="speed">-</strong></article>
+          <article class="card"><span>Jarak Rute</span><strong id="distance">0 m</strong></article>
+          <article class="card"><span>Titik Tersimpan</span><strong id="points">0</strong></article>
+        </div>
+        <div class="coords">
+          <label>Koordinat terakhir</label>
+          <div class="coord-line">
+            <code id="coordsText">-</code>
+            <button id="copyCoordsBtn" class="small" type="button">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-wrap" aria-label="Peta GPS">
+        <div id="map"></div>
+        <button id="centerBtn" class="map-fab" type="button">📍 Center</button>
+      </section>
+
+      <section class="panel controls" aria-label="Kontrol aplikasi">
+        <div class="button-grid">
+          <button id="currentBtn" type="button">Ambil Posisi</button>
+          <button id="startBtn" type="button" class="primary">Mulai GPS</button>
+          <button id="stopBtn" type="button" class="danger" disabled>Stop</button>
+          <button id="savePointBtn" type="button">Simpan Titik</button>
+          <button id="shareBtn" type="button">Share Maps</button>
+          <button id="clearBtn" type="button">Reset Rute</button>
+        </div>
+
+        <details class="settings">
+          <summary>Pengaturan & Ekspor</summary>
+          <label class="toggle-row">
+            <span>Mode akurasi tinggi</span>
+            <input id="highAccuracyToggle" type="checkbox" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Auto-center saat bergerak</span>
+            <input id="autoCenterToggle" type="checkbox" checked />
+          </label>
+          <div class="button-grid compact">
+            <button id="exportGpxBtn" type="button">Export GPX</button>
+            <button id="exportJsonBtn" type="button">Export JSON</button>
+            <button id="importBtn" type="button">Import JSON</button>
+            <input id="importFile" type="file" accept="application/json" hidden />
+          </div>
+        </details>
+
+        <p class="note">Data lokasi hanya disimpan di browser perangkat ini. Gunakan hanya untuk perangkat sendiri atau atas izin pemilik perangkat.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
